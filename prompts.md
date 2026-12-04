@@ -556,16 +556,16 @@ hola clau debo de rrealizar la siguiente sustentacion esta es la evo 9 :
 
 | Campo | Registro |
 |---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
+| Herramienta y versión | Claude Code (extensión de VS Code), modelo Claude Opus 5.5 |
+| Técnica(s) de prompting | Rol o persona, Restricciones |
+| Objetivo del prompt | Practicar la sustentación con 5 preguntas difíciles sobre el código, las cifras y las decisiones del notebook, con respuestas basadas en los resultados reales |
+| Evidencia del resultado | `notebooks/analytical_report.ipynb`: celdas de `pct_inactivos()`, correlación edad–IMC, valores atípicos, prueba chi-cuadrado y subpregunta 5 (territorios) |
 
 ```text
-
+[Apartado 10 · Rol o persona] Actúa como el instructor de la sustentación. Hazme 5 preguntas difíciles sobre el código, las cifras y las decisiones de mi notebook, con la respuesta correcta de cada una basada en los resultados reales. Registra este prompt literal como Prompt 1 del apartado 10 de prompts.md.
 ```
 
-**Verificación y ajustes:**
+**Verificación y ajustes:** [PENDIENTE: lo completa el aprendiz]
 
 **Prompt 2:**
 
