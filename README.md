@@ -14,6 +14,22 @@ Identificar las barreras más frecuentes para la actividad física y los factore
 
 > ¿Qué barreras impiden a los adultos realizar actividad física de forma regular, qué factores sociodemográficos y de salud se asocian con la inactividad, y cuáles de esas barreras puede abordar una aplicación móvil de hábitos saludables?
 
+## Resultados principales (EV09)
+
+Informe completo: [`reports/analytical_report.md`](reports/analytical_report.md) ([PDF](reports/analytical_report.pdf)) · Notebook: [`notebooks/analytical_report.ipynb`](notebooks/analytical_report.ipynb) · Bitácora de prompts: [`prompts.md`](prompts.md)
+
+- El **24,5 %** de los adultos de EE. UU. no hizo actividad física en el último mes (ponderado).
+- La inactividad cae del **40,7 %** en los hogares de menores ingresos al **8,2 %** en los de mayores ingresos.
+- Llega al **59,0 %** entre quienes reportan salud mala.
+- Las barreras más mencionadas son la **falta de tiempo (40,4 %)** y la **falta de motivación (24,6 %)**; el **63,8 %** de las menciones son abordables por una aplicación.
+- En Bogotá, el **49,7 %** de las personas no hizo actividad física en el mes (2017 y 2021).
+
+![Barreras para hacer deporte en Europa](reports/figures/barriers_europe.png)
+
+![Inactividad según los ingresos](reports/figures/inactivity_by_income.png)
+
+**Recomendaciones para PulseUp:** rutinas cortas con recordatorios, sistema de motivación (rachas y retos), plan gratuito sin equipo, modo de baja intensidad y piloto en las localidades más inactivas de Bogotá.
+
 ## Fuentes de datos
 
 | Dataset | Fuente | Formato | Uso en el proyecto |
@@ -29,6 +45,7 @@ Los datos originales no están en el repositorio. Las instrucciones de descarga 
 ```
 pulseup-ciencia-datos/
 ├── README.md
+├── prompts.md                                    # bitácora de prompts de IA (EV09)
 ├── .gitignore
 ├── requirements.txt
 ├── data/
@@ -43,9 +60,13 @@ pulseup-ciencia-datos/
 │       └── eurobarometer_sport_clean.parquet     # no se publica (licencia GESIS)
 ├── notebooks/
 │   ├── data_quality.ipynb                        # diagnóstico de calidad
-│   └── data_preparation.ipynb                    # limpieza, análisis y estructuración
+│   ├── data_preparation.ipynb                    # limpieza, análisis y estructuración
+│   └── analytical_report.ipynb                   # análisis univariado y bivariado (EV09)
 └── reports/
-    └── data_quality.md                           # informe del diagnóstico
+    ├── data_quality.md                           # informe del diagnóstico
+    ├── analytical_report.md                      # informe analítico (EV09)
+    ├── analytical_report.pdf
+    └── figures/                                  # 8 figuras del informe
 ```
 
 ## Transformaciones realizadas (`data_preparation.ipynb`)
@@ -95,6 +116,8 @@ pip install -r requirements.txt
 cd notebooks
 jupyter nbconvert --to notebook --execute --inplace data_quality.ipynb
 jupyter nbconvert --to notebook --execute --inplace data_preparation.ipynb
+# el análisis final solo necesita los archivos de data/processed/ (ya incluidos en el repositorio)
+jupyter nbconvert --to notebook --execute --inplace analytical_report.ipynb
 ```
 
 **En Google Colab**
@@ -110,6 +133,7 @@ jupyter nbconvert --to notebook --execute --inplace data_preparation.ipynb
 | `main` | Versión estable |
 | `develop` | Integración de las actividades |
 | `feature/project-data-preparation` | Preparación, limpieza y estructuración de datos |
+| `feature/analytical-report` | Informe analítico final (EV09) |
 
 ## Evidencias
 
@@ -117,3 +141,4 @@ jupyter nbconvert --to notebook --execute --inplace data_preparation.ipynb
 |---|---|
 | GA1-220501094-01-AA1-EV05 (diagnóstico de calidad de datos) | `notebooks/data_quality.ipynb` y `reports/data_quality.md` |
 | GA1-220501094-01-AA1-EV07 | `notebooks/data_preparation.ipynb` y `data/processed/` |
+| GA1-220501094-01-AA1-EV09 | `notebooks/analytical_report.ipynb`, `reports/analytical_report.md` / `.pdf`, `reports/figures/` y `prompts.md` |
