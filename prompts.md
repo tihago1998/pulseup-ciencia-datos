@@ -505,16 +505,37 @@ hola clau debo de rrealizar la siguiente sustentacion esta es la evo 9 :
 
 | Campo | Registro |
 |---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
+| Herramienta y versión | Claude Code (extensión de VS Code), modelo Claude Opus 5.5 |
+| Técnica(s) de prompting | Contexto estructurado, Descomposición o encadenamiento de prompts |
+| Objetivo del prompt | Completar la bitácora de prompts, actualizar el README con los resultados y las instrucciones de ejecución, e integrar y publicar la versión final (ramas `develop` y `main`, etiqueta `v1.0.0`) |
+| Evidencia del resultado | `README.md` y `prompts.md` (commits «docs: complete prompt log and AI reflection» y «docs: update README with results and run instructions»), merges en `develop` y `main` y etiqueta `v1.0.0` |
 
 ```text
+Completa prompts.md (la versión actual del repositorio, no una copia vieja) con EXACTAMENTE estos textos míos y haz commit "docs: complete prompt log and AI reflection":
 
+1. Reemplaza los [PENDIENTE] de "Verificación y ajustes":
+- Apartado 1: Revisé que cada subpregunta usara columnas que existen en data/processed/. La subpregunta 5 se puede responder aunque los datos de Bogotá sean agregados, comparando porcentajes por localidad. Decidí enfocar todas las subpreguntas en decisiones para PulseUp.
+- Apartado 2: Revisé la lista de la IA contra mi clasificación de la EV08. Acepté corregir id_registro (un identificador no mide nada, es nominal) y abordable_app ("No aplica" queda fuera de la escala). Los demás puntos no afectan los resultados (ningún cálculo ordena el sexo ni promedia estado_fips) y los dejé documentados.
+- Apartado 5: Comprobé con la tabla de la IA que el 24,7 % incluye los territorios y el 24,5 % no. La premisa de mi prompt estaba mal: dentro de la misma población la ponderación solo sube el resultado 0,07 puntos, porque el exceso de adultos mayores y de universitarios en la muestra se compensa. Agregué una nota en el notebook.
+- Apartado 7: Revisé la tabla de cifras de la IA: 12 de 14 aparecían en el notebook. Las brechas de 32,5 y 36,6 puntos eran correctas pero no se imprimían, así que agregué los print. También corregí 3 hallazgos que citaban la figura equivocada.
+- Apartado 10: Revisé cada respuesta contra las salidas del notebook (χ² = 1 472,0; límites del IMC 12,74–42,95; 12 282 atípicos). Acepté que la prueba chi-cuadrado no está ponderada y que el total de Bogotá suma 102,6 en 2021; lo explicaré como limitación.
+
+2. Registra como Prompt 1 del apartado 11, literal, el prompt con el que te pedí imprimir las brechas y corregir las referencias de figuras (técnicas: Restricciones, Refinamiento iterativo; evidencia: commit b79654c). Verificación: Ejecuté el notebook y comprobé que imprime 32.5 y 36.6; comparé el informe corregido con el anterior y solo cambiaron los hallazgos 2, 3 y 4.
+
+3. Tabla 12.1: marca con X, en cada apartado registrado, exactamente las técnicas que figuran en su campo "Técnica(s) de prompting".
+
+4. Reflexión 12.3:
+1. En el análisis y en la revisión. Me ayudó a escribir el código del notebook, pero sobre todo a revisar mi propio trabajo: encontró cifras del informe que no aparecían en el notebook y una premisa equivocada en uno de mis prompts.
+2. La autoverificación. Cuando le pedí comprobar que cada cifra del informe estuviera en el notebook, encontró dos brechas que no se imprimían y tres referencias a figuras equivocadas. Sin esa técnica, el informe habría tenido errores que no vi.
+3. La pregunta analítica y el enfoque en PulseUp, las fuentes de datos, conservar los valores atípicos del IMC porque son reales, qué correcciones de la IA aceptar y cuáles dejar como limitación, y las recomendaciones para la app.
+4. Que un prompt con rol, contexto y restricciones da respuestas mucho más útiles que uno vago, pero que la IA también se equivoca: inventó etiquetas que no existían y aceptó premisas falsas. Por eso siempre hay que ejecutar el código y contrastar las cifras.
+
+5. 12.5: Nombre del aprendiz: Santiago Varela Peña · Fecha: 3 de diciembre de 2026.
+
+Después sigue directamente con el cierre: copia ~/Downloads/pulseup-ev09/repo/README.md sobre README.md → commit "docs: update README with results and run instructions". Registra ESTE prompt, literal, como Prompt 1 del apartado 9 (técnicas: Contexto estructurado, Descomposición o encadenamiento de prompts) en el mismo commit del README. Luego, pidiéndome permiso antes de cada push: push de feature/analytical-report; merge --no-ff en develop y push; merge de develop en main y push; git tag -a v1.0.0 -m "Versión final del proyecto" y git push origin v1.0.0. Muéstrame git log --oneline --graph -12.
 ```
 
-**Verificación y ajustes:**
+**Verificación y ajustes:** [PENDIENTE: lo completa el aprendiz]
 
 **Prompt 2:**
 
