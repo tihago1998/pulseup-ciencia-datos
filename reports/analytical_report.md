@@ -133,9 +133,9 @@ En Bogotá, el 49,7 % de las personas no hizo actividad física en el mes, tanto
 **Hallazgos clave.**
 
 1. **El tiempo y la motivación son las barreras dominantes** (40,4 % y 24,6 %, Figura 7). Las funciones centrales de PulseUp deben ser rutinas cortas y mecanismos de motivación.
-2. **La inactividad tiene un fuerte componente socioeconómico** (brecha de 32,5 puntos por ingresos y de 36,6 entre primaria y universidad, Figura 4). La aplicación no debe depender de gimnasio ni equipo.
-3. **La mala salud y la inactividad van juntas** (59,0 % frente a 14,1 %, Figura 5). Una parte de los usuarios necesitará planes de baja intensidad.
-4. **Las mujeres y los adultos mayores son los grupos más inactivos** (34,5 % en mujeres de 65 o más; p < 0,001, Figura 3). Conviene segmentar los contenidos.
+2. **La inactividad tiene un fuerte componente socioeconómico** (brecha de 32,5 puntos por ingresos, Figura 4, y de 36,6 entre primaria y universidad, tabla por educación del notebook). La aplicación no debe depender de gimnasio ni equipo.
+3. **La mala salud y la inactividad van juntas** (59,0 % frente a 14,1 % según la tabla por salud general; la Figura 5 muestra que los inactivos tienen mayor IMC en todos los niveles de salud). Una parte de los usuarios necesitará planes de baja intensidad.
+4. **Las mujeres y los adultos mayores son los grupos más inactivos** (34,5 % en mujeres de 65 o más, Figura 3; prueba chi-cuadrado con p < 0,001). Conviene segmentar los contenidos.
 5. **En Bogotá, la mitad de la población no hace actividad física y no mejoró entre 2017 y 2021** (49,7 %, Figura 8). Hay un mercado local grande, con prioridad en las localidades del sur.
 
 ## 7. Recomendaciones

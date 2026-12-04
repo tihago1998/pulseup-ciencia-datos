@@ -403,16 +403,16 @@ hola clau debo de rrealizar la siguiente sustentacion esta es la evo 9 :
 
 | Campo | Registro |
 |---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
+| Herramienta y versión | Claude Code (extensión de VS Code), modelo Claude Opus 5.5 |
+| Técnica(s) de prompting | Autoverificación o crítica, Formato de salida |
+| Objetivo del prompt | Comprobar que cada cifra de los hallazgos y las recomendaciones del informe aparece en una salida ejecutada del notebook |
+| Evidencia del resultado | Secciones 6 y 7 de `reports/analytical_report.md`, contrastadas con las salidas de `notebooks/analytical_report.ipynb` |
 
 ```text
-
+[Apartado 7 · Autoverificación o crítica] Revisa la sección 6 de reports/analytical_report.md: comprueba que cada cifra de los hallazgos y las recomendaciones aparezca en una salida del notebook. Responde con una tabla | cifra | dónde aparece en el notebook | ✅/❌ |. Registra este prompt literal como Prompt 1 del apartado 7 de prompts.md.
 ```
 
-**Verificación y ajustes:**
+**Verificación y ajustes:** [PENDIENTE: lo completa el aprendiz]
 
 **Prompt 2:**
 
@@ -681,6 +681,7 @@ Marca con una X las técnicas que aplicaste en cada apartado.
 | 2. Diccionario de datos (EV09) | `id_registro` se clasificó como "Cuantitativa discreta (identificador)", pero un identificador no mide una cantidad: sumarlo o promediarlo no tiene sentido | Revisión del diccionario con autoverificación (Prompt 1 del apartado 2) | Se cambió a "Cualitativa nominal (identificador)" |
 | 2. Diccionario de datos (EV09) | `abordable_app` se clasificó como "Cualitativa ordinal", pero 3 de las 13 barreras tienen el valor "No aplica", que no forma parte de la escala Sí/Parcial/No | Revisión del diccionario con autoverificación y conteo de los valores de la columna | Se cambió a "Cualitativa ordinal (Sí/Parcial/No); 'No aplica' queda fuera de la escala" |
 | 5. Bivariado (EV09) | La premisa del Prompt 1 del apartado 5 (escrita por el aprendiz) atribuía a la ponderación la diferencia entre el 24,5 % ponderado y el 24,7 % sin ponderar, pero las dos cifras no usan la misma población: el 24,7 % incluye los territorios | La IA revisó qué filas usa cada cálculo y comparó ambos métodos sobre la misma población: en los 50 estados y DC, 24,40 % sin ponderar frente a 24,47 % ponderado; en los territorios, 41,88 % frente a 50,70 % | Se agregó una nota en la interpretación univariada del notebook aclarando que el 24,7 % incluye los territorios y no es comparable con el 24,5 % |
+| 7. Hallazgos (EV09) | Dos brechas no se imprimían en el notebook y 3 hallazgos citaban figuras que no contenían esa cifra | Se detectó con la revisión de cifras de la IA | Se imprimieron las brechas y se corrigieron las referencias |
 
 ### 12.3 Reflexión final
 
