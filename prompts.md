@@ -301,16 +301,16 @@ hola clau debo de rrealizar la siguiente sustentacion esta es la evo 9 :
 
 | Campo | Registro |
 |---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
+| Herramienta y versión | Claude Code (extensión de VS Code), modelo Claude Opus 5.5 |
+| Técnica(s) de prompting | Cadena de pensamiento (paso a paso), Contexto estructurado |
+| Objetivo del prompt | Entender, para la sustentación, cómo calcula `pct_inactivos()` el porcentaje ponderado de inactivos y por qué difiere del porcentaje sin ponderar |
+| Evidencia del resultado | `notebooks/analytical_report.ipynb`: celda de `pct_inactivos()` y del total ponderado (subpregunta 1) y celda de frecuencias del análisis univariado |
 
 ```text
-
+[Apartado 5 · Cadena de pensamiento (paso a paso)] Explícame paso a paso, como si fuera a sustentarlo, cómo funciona la función pct_inactivos() del notebook y por qué el porcentaje ponderado (24,5 %) difiere del porcentaje sin ponderar (24,7 %). Registra este prompt literal como Prompt 1 del apartado 5 de prompts.md.
 ```
 
-**Verificación y ajustes:**
+**Verificación y ajustes:** [PENDIENTE: lo completa el aprendiz. Ejemplo de qué revisar: la IA detectó que las dos cifras del prompt no se calculan sobre la misma población (24,7 % incluye los territorios; 24,5 % es solo de los 50 estados y DC). Con la misma población, la ponderación casi no cambia el resultado (24,40 % sin ponderar frente a 24,47 % ponderado).]
 
 **Prompt 2:**
 
@@ -680,6 +680,7 @@ Marca con una X las técnicas que aplicaste en cada apartado.
 | 5. Bivariado (EV07) | La interpretación decía que el 24,8 % de inactividad era "de los 50 estados y el Distrito de Columbia", pero el cálculo incluía los territorios | Al revisar el código: el filtro de territorios se aplicaba después de ese cálculo | Se corrigió el texto; en la EV09 el valor sin territorios es 24,5 % |
 | 2. Diccionario de datos (EV09) | `id_registro` se clasificó como "Cuantitativa discreta (identificador)", pero un identificador no mide una cantidad: sumarlo o promediarlo no tiene sentido | Revisión del diccionario con autoverificación (Prompt 1 del apartado 2) | Se cambió a "Cualitativa nominal (identificador)" |
 | 2. Diccionario de datos (EV09) | `abordable_app` se clasificó como "Cualitativa ordinal", pero 3 de las 13 barreras tienen el valor "No aplica", que no forma parte de la escala Sí/Parcial/No | Revisión del diccionario con autoverificación y conteo de los valores de la columna | Se cambió a "Cualitativa ordinal (Sí/Parcial/No); 'No aplica' queda fuera de la escala" |
+| 5. Bivariado (EV09) | La premisa del Prompt 1 del apartado 5 (escrita por el aprendiz) atribuía a la ponderación la diferencia entre el 24,5 % ponderado y el 24,7 % sin ponderar, pero las dos cifras no usan la misma población: el 24,7 % incluye los territorios | La IA revisó qué filas usa cada cálculo y comparó ambos métodos sobre la misma población: en los 50 estados y DC, 24,40 % sin ponderar frente a 24,47 % ponderado; en los territorios, 41,88 % frente a 50,70 % | Se agregó una nota en la interpretación univariada del notebook aclarando que el 24,7 % incluye los territorios y no es comparable con el 24,5 % |
 
 ### 12.3 Reflexión final
 
