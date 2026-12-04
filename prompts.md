@@ -148,16 +148,16 @@ hola clau debo de rrealizar la siguiente sustentacion esta es la evo 9 :
 
 | Campo | Registro |
 |---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
+| Herramienta y versión | Claude Code (extensión de VS Code), modelo Claude Opus 5.5 |
+| Técnica(s) de prompting | Autoverificación o crítica, Contexto estructurado, Formato de salida |
+| Objetivo del prompt | Comprobar que el tipo de variable estadística asignado a cada columna del diccionario de datos (nominal, ordinal, discreta o continua) es correcto y obtener la lista de errores |
+| Evidencia del resultado | Sección 2 de `notebooks/analytical_report.ipynb` (celdas «Diccionario de datos») |
 
 ```text
-
+[Apartado 2 · Autoverificación o crítica] Revisa el diccionario de datos de la sección 2 de notebooks/analytical_report.ipynb: ¿el tipo de variable estadística de cada columna es correcto según la clasificación nominal/ordinal/discreta/continua? Señala cualquier error en una lista. Luego registra este prompt literal como Prompt 1 del apartado 2 de prompts.md (Herramienta: Claude Code y tu modelo; técnicas con los nombres del catálogo; evidencia: sección 2 del notebook; Verificación: [PENDIENTE: lo completa el aprendiz]).
 ```
 
-**Verificación y ajustes:**
+**Verificación y ajustes:** [PENDIENTE: lo completa el aprendiz]
 
 **Prompt 2:**
 
@@ -678,6 +678,8 @@ Marca con una X las técnicas que aplicaste en cada apartado.
 | 11. Depuración (EV07) | La IA clasificó la frecuencia `qb1` del Eurobarómetro con palabras ("regular", "seldom") que no existen en el archivo; casi toda la columna quedó vacía | Los nulos del Eurobarómetro eran 15 450 y ninguna validación lo detectó | Se usaron las etiquetas reales del archivo; los nulos bajaron a 69 |
 | 11. Depuración (EV07) | La validación de Bogotá exigía que las 4 frecuencias sumaran entre 98 y 102, pero el total de la ciudad en 2021 suma 102,6 en el archivo fuente | El `assert` falló al ejecutar con los datos reales | Se amplió la tolerancia a 98–103 y se documentó el motivo |
 | 5. Bivariado (EV07) | La interpretación decía que el 24,8 % de inactividad era "de los 50 estados y el Distrito de Columbia", pero el cálculo incluía los territorios | Al revisar el código: el filtro de territorios se aplicaba después de ese cálculo | Se corrigió el texto; en la EV09 el valor sin territorios es 24,5 % |
+| 2. Diccionario de datos (EV09) | `id_registro` se clasificó como "Cuantitativa discreta (identificador)", pero un identificador no mide una cantidad: sumarlo o promediarlo no tiene sentido | Revisión del diccionario con autoverificación (Prompt 1 del apartado 2) | Se cambió a "Cualitativa nominal (identificador)" |
+| 2. Diccionario de datos (EV09) | `abordable_app` se clasificó como "Cualitativa ordinal", pero 3 de las 13 barreras tienen el valor "No aplica", que no forma parte de la escala Sí/Parcial/No | Revisión del diccionario con autoverificación y conteo de los valores de la columna | Se cambió a "Cualitativa ordinal (Sí/Parcial/No); 'No aplica' queda fuera de la escala" |
 
 ### 12.3 Reflexión final
 
