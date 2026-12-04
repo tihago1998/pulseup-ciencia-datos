@@ -106,7 +106,7 @@ hola clau debo de rrealizar la siguiente sustentacion esta es la evo 9 :
 [adjunto: texto completo de la guía GA1-220501094-01-AA1-EV09, pegado entre delimitadores]
 ```
 
-**Verificación y ajustes:** [PENDIENTE: lo completa el aprendiz. Ejemplo de qué revisar: que cada subpregunta use columnas que sí existen en data/processed/ y que la subpregunta 5 (territorios) se pueda responder aunque el archivo de Bogotá sea agregado.]
+**Verificación y ajustes:** Revisé que cada subpregunta usara columnas que existen en data/processed/. La subpregunta 5 se puede responder aunque los datos de Bogotá sean agregados, comparando porcentajes por localidad. Decidí enfocar todas las subpreguntas en decisiones para PulseUp.
 
 **Prompt 2:**
 
@@ -157,7 +157,7 @@ hola clau debo de rrealizar la siguiente sustentacion esta es la evo 9 :
 [Apartado 2 · Autoverificación o crítica] Revisa el diccionario de datos de la sección 2 de notebooks/analytical_report.ipynb: ¿el tipo de variable estadística de cada columna es correcto según la clasificación nominal/ordinal/discreta/continua? Señala cualquier error en una lista. Luego registra este prompt literal como Prompt 1 del apartado 2 de prompts.md (Herramienta: Claude Code y tu modelo; técnicas con los nombres del catálogo; evidencia: sección 2 del notebook; Verificación: [PENDIENTE: lo completa el aprendiz]).
 ```
 
-**Verificación y ajustes:** [PENDIENTE: lo completa el aprendiz]
+**Verificación y ajustes:** Revisé la lista de la IA contra mi clasificación de la EV08. Acepté corregir id_registro (un identificador no mide nada, es nominal) y abordable_app ("No aplica" queda fuera de la escala). Los demás puntos no afectan los resultados (ningún cálculo ordena el sexo ni promedia estado_fips) y los dejé documentados.
 
 **Prompt 2:**
 
@@ -310,7 +310,7 @@ hola clau debo de rrealizar la siguiente sustentacion esta es la evo 9 :
 [Apartado 5 · Cadena de pensamiento (paso a paso)] Explícame paso a paso, como si fuera a sustentarlo, cómo funciona la función pct_inactivos() del notebook y por qué el porcentaje ponderado (24,5 %) difiere del porcentaje sin ponderar (24,7 %). Registra este prompt literal como Prompt 1 del apartado 5 de prompts.md.
 ```
 
-**Verificación y ajustes:** [PENDIENTE: lo completa el aprendiz. Ejemplo de qué revisar: la IA detectó que las dos cifras del prompt no se calculan sobre la misma población (24,7 % incluye los territorios; 24,5 % es solo de los 50 estados y DC). Con la misma población, la ponderación casi no cambia el resultado (24,40 % sin ponderar frente a 24,47 % ponderado).]
+**Verificación y ajustes:** Comprobé con la tabla de la IA que el 24,7 % incluye los territorios y el 24,5 % no. La premisa de mi prompt estaba mal: dentro de la misma población la ponderación solo sube el resultado 0,07 puntos, porque el exceso de adultos mayores y de universitarios en la muestra se compensa. Agregué una nota en el notebook.
 
 **Prompt 2:**
 
@@ -412,7 +412,7 @@ hola clau debo de rrealizar la siguiente sustentacion esta es la evo 9 :
 [Apartado 7 · Autoverificación o crítica] Revisa la sección 6 de reports/analytical_report.md: comprueba que cada cifra de los hallazgos y las recomendaciones aparezca en una salida del notebook. Responde con una tabla | cifra | dónde aparece en el notebook | ✅/❌ |. Registra este prompt literal como Prompt 1 del apartado 7 de prompts.md.
 ```
 
-**Verificación y ajustes:** [PENDIENTE: lo completa el aprendiz]
+**Verificación y ajustes:** Revisé la tabla de cifras de la IA: 12 de 14 aparecían en el notebook. Las brechas de 32,5 y 36,6 puntos eran correctas pero no se imprimían, así que agregué los print. También corregí 3 hallazgos que citaban la figura equivocada.
 
 **Prompt 2:**
 
@@ -565,7 +565,7 @@ hola clau debo de rrealizar la siguiente sustentacion esta es la evo 9 :
 [Apartado 10 · Rol o persona] Actúa como el instructor de la sustentación. Hazme 5 preguntas difíciles sobre el código, las cifras y las decisiones de mi notebook, con la respuesta correcta de cada una basada en los resultados reales. Registra este prompt literal como Prompt 1 del apartado 10 de prompts.md.
 ```
 
-**Verificación y ajustes:** [PENDIENTE: lo completa el aprendiz]
+**Verificación y ajustes:** Revisé cada respuesta contra las salidas del notebook (χ² = 1 472,0; límites del IMC 12,74–42,95; 12 282 atípicos). Acepté que la prueba chi-cuadrado no está ponderada y que el total de Bogotá suma 102,6 en 2021; lo explicaré como limitación.
 
 **Prompt 2:**
 
@@ -607,16 +607,21 @@ hola clau debo de rrealizar la siguiente sustentacion esta es la evo 9 :
 
 | Campo | Registro |
 |---|---|
-| Herramienta y versión | |
-| Técnica(s) de prompting | |
-| Objetivo del prompt | |
-| Evidencia del resultado | |
+| Herramienta y versión | Claude Code (extensión de VS Code), modelo Claude Opus 5.5 |
+| Técnica(s) de prompting | Restricciones, Refinamiento iterativo |
+| Objetivo del prompt | Imprimir en el notebook las brechas por ingresos y por educación y corregir en el informe las referencias de figuras de los hallazgos 2, 3 y 4 |
+| Evidencia del resultado | Commit `b79654c` («fix: print gaps and correct figure references in report») |
 
 ```text
-
+Haz estos cambios y un solo commit:
+1. En la celda 29 del notebook, agrega dos print que muestren las brechas: ingresos (Menos de 25 mil USD − 200 mil USD o más) y educación (Primaria − Universidad completa), en puntos porcentuales con 1 decimal. Vuelve a ejecutar el notebook, confirma que imprime 32.5 y 36.6, y restaura las figuras con git restore reports/figures/.
+2. Copia ~/Downloads/analytical_report.md y ~/Downloads/analytical_report.pdf sobre los de reports/ (ya traen corregidas las referencias de los hallazgos 2, 3 y 4).
+3. Agrega a la tabla 12.2 de prompts.md: "Apartado 7 (EV09): dos brechas no se imprimían en el notebook y 3 hallazgos citaban figuras que no contenían esa cifra; se detectó con la revisión de cifras de la IA; se imprimieron las brechas y se corrigieron las referencias."
+Commit: "fix: print gaps and correct figure references in report"
+Luego sigo con el apartado 10.
 ```
 
-**Verificación y ajustes:**
+**Verificación y ajustes:** Ejecuté el notebook y comprobé que imprime 32.5 y 36.6; comparé el informe corregido con el anterior y solo cambiaron los hallazgos 2, 3 y 4.
 
 **Prompt 2:**
 
@@ -658,17 +663,17 @@ Marca con una X las técnicas que aplicaste en cada apartado.
 
 | Apartado | Zero-shot | Few-shot | Rol | Contexto | Formato | Delimitadores | Restricciones | Paso a paso | Encadenamiento | Iterativo | Autoverificación | Alternativas |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1. Planteamiento | | | | | | | | | | | | |
-| 2. Diccionario de datos | | | | | | | | | | | | |
+| 1. Planteamiento | X |  |  | X |  | X |  |  |  |  |  |  |
+| 2. Diccionario de datos |  |  |  | X | X |  |  |  |  |  | X |  |
 | 3. Carga y validación | | | | | | | | | | | | |
 | 4. Análisis univariado | | | | | | | | | | | | |
-| 5. Análisis bivariado | | | | | | | | | | | | |
+| 5. Análisis bivariado |  |  |  | X |  |  |  | X |  |  |  |  |
 | 6. Visualización | | | | | | | | | | | | |
-| 7. Hallazgos | | | | | | | | | | | | |
+| 7. Hallazgos |  |  |  |  | X |  |  |  |  |  | X |  |
 | 8. Informe | | | | | | | | | | | | |
-| 9. Repositorio | | | | | | | | | | | | |
-| 10. Sustentación | | | | | | | | | | | | |
-| 11. Depuración | | | | | | | | | | | | |
+| 9. Repositorio |  |  |  | X |  |  |  |  | X |  |  |  |
+| 10. Sustentación |  |  | X |  |  |  | X |  |  |  |  |  |
+| 11. Depuración |  |  |  |  |  |  | X |  |  | X |  |  |
 
 ### 12.2 Errores de la IA que detectaste
 
@@ -688,9 +693,21 @@ Marca con una X las técnicas que aplicaste en cada apartado.
 Responde en un párrafo cada pregunta:
 
 1. ¿En qué apartados te ayudó más la IA y por qué?
+
+   En el análisis y en la revisión. Me ayudó a escribir el código del notebook, pero sobre todo a revisar mi propio trabajo: encontró cifras del informe que no aparecían en el notebook y una premisa equivocada en uno de mis prompts.
+
 2. ¿Qué técnica de prompting te dio mejores resultados? Da un ejemplo de cómo cambió la respuesta al aplicarla.
+
+   La autoverificación. Cuando le pedí comprobar que cada cifra del informe estuviera en el notebook, encontró dos brechas que no se imprimían y tres referencias a figuras equivocadas. Sin esa técnica, el informe habría tenido errores que no vi.
+
 3. ¿Qué decisiones del proyecto tomaste tú y no la IA?
+
+   La pregunta analítica y el enfoque en PulseUp, las fuentes de datos, conservar los valores atípicos del IMC porque son reales, qué correcciones de la IA aceptar y cuáles dejar como limitación, y las recomendaciones para la app.
+
 4. ¿Qué aprendiste sobre la forma de pedirle cosas a un asistente de IA?
+
+   Que un prompt con rol, contexto y restricciones da respuestas mucho más útiles que uno vago, pero que la IA también se equivoca: inventó etiquetas que no existían y aceptó premisas falsas. Por eso siempre hay que ejecutar el código y contrastar las cifras.
+
 
 ### 12.4 Conversaciones completas (opcional)
 
@@ -702,7 +719,7 @@ Responde en un párrafo cada pregunta:
 
 Declaro que los prompts registrados en esta bitácora son los que usé realmente. Verifiqué el código, las cifras y las referencias generadas con IA, y puedo explicar cada parte del proyecto durante la sustentación.
 
-**Nombre del aprendiz:** ______________________ **Fecha:** ______________
+**Nombre del aprendiz:** Santiago Varela Peña · **Fecha:** 3 de diciembre de 2026
 
 > En la lista de referencias del informe, cita el asistente de IA en formato APA 7.ª. Por ejemplo:
 > OpenAI. (2025). *ChatGPT* (versión del 15 de octubre) [Modelo de lenguaje de gran tamaño]. https://chat.openai.com
